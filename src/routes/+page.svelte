@@ -34,7 +34,7 @@
 		name: 'Aleksander Marszałkiewicz',
 		role: 'Python Developer · Backend & MLOps',
 		tagline:
-			'Łączę backend w Pythonie z automatyzacją DevOps i wdrażaniem modeli VLM dla zespołów CGI oraz systemów ERP.',
+			'Łączę backend w Pythonie z automatyzacją procesów DevOps oraz wdrażaniem modeli VLM dla zespołów CGI i systemów ERP.',
 		ctas: [
 			{ label: 'GitHub', href: 'https://github.com/Cybernetic-Ransomware' },
 			{
@@ -61,7 +61,7 @@
 		{
 			title: 'Python Frameworks',
 			category: 'Backend',
-			description: 'FastAPI, Django/DRF i Flask dla integracji JIRA, Ftrack oraz narzędzi CGI.',
+			description: 'FastAPI, Django/DRF i Flask dla integracji Odoo, JIRA, Ftrack oraz narzędzi CGI.',
 			highlight: 'Buduję rozszerzenia i webhooki spinające produkcję filmową z systemami assetów.'
 		},
 		{
@@ -76,7 +76,7 @@
 			title: 'Data & Analytics',
 			category: 'Data',
 			description:
-				'Polars, Pandas, TimescaleDB, PostgreSQL i CouchDB dla raportów oraz dashboardów ERP.',
+				'Polars, Pandas, TimescaleDB, PostgreSQL i CouchDB do budowy raportów i dashboardów dla systemów ERP.',
 			highlight:
 				'Utrzymuję hurtownie danych, synchronizuję ERP/WMS/CRM i projektuję pipeline’y oraz raporty SQL.'
 		},
@@ -91,17 +91,17 @@
 			title: 'Quality & Tooling',
 			category: 'QA',
 			description:
-				'Pytest, Playwright, Selenium, Ruff, Postman oraz UV/Poetry dla jakości kodu i automatycznych testów.',
+				'Pytest, Playwright, Selenium, Ruff/Ty, Postman oraz UV/Poetry dla jakości kodu i automatycznych testów.',
 			highlight:
-				'Regresje HTTP + ADR i monitorowanie błędów w Sentry spinają release’y BPOE i integracji.'
+				'Testy regresyjne HTTP, ADR oraz monitoring błędów w Sentry wspierają proces release’ów i integracji BPOE.'
 		},
 		{
 			title: 'Vision-Language ML',
 			category: 'AI',
 			description:
-				'PyTorch, LangChain, LangSmith, Hugging Face, ComfyUI, Flux i Stable Diffusion w procesach VLM.',
+				'PyTorch, LangChain, LangSmith, Langgraph, Qdrant, Hugging Face, ComfyUI, Flux i Stable Diffusion w procesach VLM.',
 			highlight:
-				'Łączę LangChain z API Gemini i Perplexity, tworząc agenty QC i generatywne dla assetów.'
+				'Łączę LangChain z API Gemini i Perplexity, tworząc agentów do kontroli jakości (QC) oraz generatywnych dla assetów.'
 		}
 	];
 
@@ -110,19 +110,15 @@
 			title: 'Software Developer',
 			period: '2026 — obecnie',
 			organization: 'Labo Print S.A.',
-			description: 'Opis do uzupełnienia.',
-			metrics: [
-				'Placeholder — osiągnięcie #1',
-				'Placeholder — osiągnięcie #2',
-				'Placeholder — osiągnięcie #3'
-			]
+			description:
+				'Rozwijam i utrzymuję rozwiązania ERP Odoo (v16), ściśle dopasowane do potrzeb biznesowych, wraz z ekosystemem mikroserwisów. Biorę udział w migracji systemu do wersji 19. Specjalizuję się także w automatyzacji procesów przetwarzania plików poligraficznych, pracując m.in. z Esko Automation Engine.'
 		},
 		{
 			title: 'Junior Software Developer',
 			period: '2024 — 2025',
 			organization: 'GPD Agency & Film Studio',
 			description:
-				'Integruję backendy platform produkcyjnych (JIRA, Ftrack, Brandfolder) z pipeline’ami CGI, projektując dedykowane rozszerzenia dla zespołów artystycznych. Projektuję i wdrażam od podstaw aplikacje oraz narzędzia oparte na agentach AI, które automatyzują procesy produkcji.',
+				'Integruję backendy platform produkcyjnych (JIRA, Ftrack, Brandfolder) z pipeline’ami CGI, projektując dedykowane rozszerzenia dla zespołów artystycznych. Projektuję i wdrażam aplikacje oraz narzędzia oparte na agentach AI, automatyzujące procesy produkcji.',
 			metrics: [
 				'Orkiestracja usług Celery/FastAPI monitorowanych w Grafanie i Prometheusie',
 				'Wdrożenie Helix Core usprawniło zarządzanie assetami Unreal Engine',
@@ -135,7 +131,7 @@
 			period: '2023 — obecnie',
 			organization: 'Devs Mentoring',
 			description:
-				'Rozwijam projekty backendowe pod okiem seniora: architektura mikroserwisów, ADR oraz testy end-to-end w Django i FastAPI.',
+				'Rozwijam projekty backendowe w modelu mentoringowym, obejmujące architekturę mikroserwisów, ADR oraz testy end-to-end w Django i FastAPI.',
 			metrics: [
 				'Zbudowane aplikacje Animals Healthcare i Be Part of Events z CI/CD oraz monitoringiem',
 				'Ćwiczone praktyki DevOps (Docker, Kubernetes, GitFlow) oraz wzorce architektoniczne mikroserwisów'
@@ -146,7 +142,7 @@
 			period: '2023 — 2024',
 			organization: 'Centrum Usług Wspólnych Chata Polska',
 			description:
-				'Odpowiadałem za utrzymanie i rozwój hurtowni danych wraz z raportami i automatyzacjami SQL. Zapewniałem ciągłość działania ERP oraz prowadziłem konsultacje biznesowe w ramach projektu wyboru nowej platformy ERP.',
+				'Odpowiadałem za utrzymanie i rozwój hurtowni danych wraz z raportami i automatyzacjami SQL. Zapewniałem ciągłość działania ERP oraz uczestniczyłem w konsultacjach biznesowych przy wyborze nowej platformy ERP.',
 			metrics: [
 				'Triage i naprawa błędów synchronizacji między ERP a magazynem danych',
 				'Budowa i utrzymanie raportów analitycznych dla biznesu na bazie MS SQL'
@@ -159,7 +155,7 @@
 			title: 'Harmonogram AI',
 			status: 'Prototype',
 			description:
-				'Desktop Tauri do wczytywania harmonogramów z Excela, pobierania danych z Jiry (JQL) i analizy z asystentem OpenAI, z cache’em w SQLite i przetwarzaniem w Polars.',
+				'Aplikacja desktopowa w Tauri do wczytywania harmonogramów z Excela, pobierania danych z Jiry (JQL) i analizy z asystentem OpenAI, z cache’em w SQLite i przetwarzaniem w Polars.',
 			stack: ['Tauri', 'React', 'Rust', 'Polars', 'SQLite', 'OpenAI'],
 			href: 'https://github.com/Cybernetic-Ransomware/jira-schedulerAI-desktop-tauri'
 		},
@@ -167,7 +163,7 @@
 			title: 'Dockerized OneTrainer',
 			status: 'Production',
 			description:
-				'Konteneryzowane środowisko OneTrainer na Windows/WSL2 z akceleracją RTX (CUDA 13) i lokalnym MinIO dla danych treningowych.',
+				'Konteneryzowane środowisko OneTrainer dla Windows/WSL2 z akceleracją RTX (CUDA 13) i lokalnym MinIO dla danych treningowych.',
 			stack: ['Docker Compose', 'CUDA 13', 'MinIO', 'WSL2'],
 			href: 'https://github.com/Cybernetic-Ransomware/dockerized_onetrainer'
 		},
@@ -175,7 +171,7 @@
 			title: 'AI Agent for Creative Asset Validation',
 			status: 'Prototype',
 			description:
-				'Streamlitowy agent QA dla materiałów marketingowych: OCR, porównywanie obrazów, research w oparciu o OpenAI/Gemini i śledzenie w LangSmith.',
+				'Agent QA oparty na Streamlit dla materiałów marketingowych: OCR, porównywanie obrazów, research w oparciu o OpenAI/Gemini i śledzenie w LangSmith.',
 			stack: ['Streamlit', 'LangSmith', 'OpenAI/Gemini'],
 			href: 'https://github.com/Cybernetic-Ransomware/AI_Agent_for_Creative_Asset_Validation'
 		},
@@ -236,6 +232,46 @@
 			href: 'https://github.com/Cybernetic-Ransomware/helix-docker'
 		},
 		{
+			title: 'Travel LLM Planner',
+			status: 'Prototype',
+			description:
+				'Backend FastAPI transformujący zapisane listy Google Maps w zoptymalizowane harmonogramy wizyt, używający PydanticAI, algorytmu TSP i Playwright do scrapowania danych lokalizacji.',
+			stack: ['FastAPI', 'PydanticAI', 'MongoDB', 'Google Maps API'],
+			href: 'https://github.com/Cybernetic-Ransomware/travel_LLM_planner'
+		},
+		{
+			title: 'Vertex AI + Local RAG',
+			status: 'Template',
+			description:
+				'Zwięzłe przykłady produkcyjne integracji Vertex AI Gemini z lokalnym pipeline\'m RAG opartym na Qdrant — summaryzacja ticketów i wyszukiwanie semantyczne.',
+			stack: ['Vertex AI', 'Qdrant', 'Python', 'Docker'],
+			href: 'https://github.com/Cybernetic-Ransomware/template_Vertex_AI_with_local_RAG'
+		},
+		{
+			title: 'Granian vs Hypercorn Benchmark',
+			status: 'Lab',
+			description:
+				'Benchmark dwóch serwerów ASGI: Granian (Rust) vs Hypercorn z mirroringiem ruchu przez Nginx. Identyczna aplikacja Quart testowana pod kątem throughput i latencji.',
+			stack: ['Quart', 'Granian', 'Nginx', 'Docker'],
+			href: 'https://github.com/Cybernetic-Ransomware/Granian_Quart_ASGI_Compare'
+		},
+		{
+			title: 'Rust Axum CRUD API',
+			status: 'Template',
+			description:
+				'Praktyczny przewodnik po budowie REST API w Rust z Axum, SQLx i PostgreSQL na przykładzie aplikacji do notatek.',
+			stack: ['Rust', 'Axum', 'PostgreSQL', 'SQLx'],
+			href: 'https://github.com/Cybernetic-Ransomware/rust-axum-postgres-api'
+		},
+		{
+			title: 'Tauri v2 Todo CRUD',
+			status: 'Template',
+			description:
+				'Aplikacja Todo w Tauri v2 z backendem Rust i SQLite — zarządzanie zadaniami, śledzenie terminów i sortowanie. Budowana z pomocą Gemini CLI.',
+			stack: ['Tauri', 'Rust', 'SQLite', 'JavaScript'],
+			href: 'https://github.com/Cybernetic-Ransomware/template_tauri_basic_crud'
+		},
+		{
 			title: 'FARM Stack Course',
 			status: 'Course',
 			description: 'Notatki z kursu freeCodeCamp budującego aplikację FastAPI + React + MongoDB.',
@@ -261,7 +297,7 @@
 			title: 'Image Binary Converting Lab',
 			status: 'Lab',
 			description:
-				'Zbiór skryptów ASCII-art, steganografii, GIF tworzenia i prostego OCR na bazie Pillow/Tesseract.',
+				'Zbiór skryptów ASCII-art, steganografii, tworzenia GIF-ów i prostego OCR na bazie Pillow/Tesseract.',
 			stack: ['Python', 'Pillow', 'Tesseract', 'OpenCV'],
 			href: 'https://github.com/Cybernetic-Ransomware/Image_binary_converting'
 		},
@@ -315,7 +351,7 @@
 			title: 'gRPC JSON Template',
 			status: 'Template',
 			description:
-				'Podstawowy serwer/klient gRPC do wysyłania tekstów i plików JSON z generacją protbufów.',
+				'Podstawowy serwer/klient gRPC do wysyłania tekstów i plików JSON z generacją protobufów.',
 			stack: ['Python', 'gRPC', 'Protobuf', 'CLI'],
 			href: 'https://github.com/Cybernetic-Ransomware/template_gRPC_JSON'
 		},
@@ -355,7 +391,7 @@
 			href: 'https://github.com/Cybernetic-Ransomware/brandfolder_downloader'
 		},
 		{
-			title: 'Streamlite-UI-for_local-VLMs',
+			title: 'Streamlit-UI-for_local-VLMs',
 			href: 'https://github.com/Cybernetic-Ransomware/Streamlite-UI-for_local-VLMs'
 		},
 		{
@@ -392,7 +428,7 @@
 		{
 			label: 'Celery · RabbitMQ',
 			category: 'Automation',
-			description: 'Kolejkowanie renderów i tasków integracyjnych dla CGI, ERP oraz workflowów n8n.'
+			description: 'Kolejkowanie renderów oraz zadań integracyjnych dla CGI, ERP oraz workflowów n8n.'
 		},
 		{
 			label: 'LangChain · LangSmith',
@@ -409,7 +445,7 @@
 		{
 			label: 'Pytest · Playwright',
 			category: 'Testing',
-			description: 'Testy jednostkowe, kontraktowe i E2E + coverage integrujące się z CI UV/Poetry.'
+			description: 'Testy jednostkowe, kontraktowe i E2E wraz z coverage, zintegrowane z CI'
 		},
 		{
 			label: 'Postman Collections',
@@ -459,7 +495,7 @@
 		{
 			label: 'Terraform · Ansible',
 			category: 'Infrastructure',
-			description: 'Provisioning on-prem/edge dla storage, GPU i usług API z kontrolą wersji IaC.'
+			description: 'Provisioning infrastruktury on-prem i edge dla storage, GPU oraz usług API'
 		},
 		{
 			label: 'ADR · PlantUML',
@@ -528,7 +564,7 @@
 	];
 
 	const GITHUB_USERNAME = 'Cybernetic-Ransomware';
-	const GITHUB_EVENTS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=10`;
+	const GITHUB_EVENTS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=30`;
 
 	type GithubEvent = {
 		id: string;
@@ -743,9 +779,7 @@
 			const events = (await res.json()) as GithubEvent[];
 			const mapped = events.map(mapGithubEvent).slice(0, 30);
 			const aggregated = aggregateActivity(mapped);
-			const distinctRepos = new Set(aggregated.map((i) => i.repo)).size;
-			const base = distinctRepos >= 3 ? aggregated : aggregated.slice(0, 1);
-			const merged = padWithFallback(base, fallbackActivityFeed, 10);
+			const merged = padWithFallback(aggregated, fallbackActivityFeed, 10);
 
 			if (merged.length) {
 				activityItems = merged;
@@ -759,7 +793,7 @@
 
 	const contact = {
 		email: 'aleksander.marszalkiewicz@protonmail.com',
-		timezone: 'Europe/Warsaw · GMT+1 / CEST',
+		timezone: 'Europe/Warsaw · GMT+1/+2 · CET/CEST',
 		socials: [
 			{ label: 'GitHub', href: 'https://github.com/Cybernetic-Ransomware' },
 			{
@@ -779,7 +813,7 @@
 	<title>Aleksander Marszałkiewicz · Python Developer</title>
 	<meta
 		name="description"
-		content="Python Developer specjalizujący się w backendzie i MLOps. Integruję platformy produkcyjne (JIRA, Ftrack) z pipeline'ami CGI, automatyzuję procesy i wdrażam modele VLM."
+		content="Python Developer specjalizujący się w backendzie, automatyzacji i MLOps. Integruję platformy produkcyjne (JIRA, Ftrack) z pipeline'ami CGI, automatyzuję procesy i wdrażam modele VLM."
 	/>
 	<meta property="og:title" content="Aleksander Marszałkiewicz · Python Developer" />
 	<meta

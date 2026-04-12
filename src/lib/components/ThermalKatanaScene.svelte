@@ -150,6 +150,7 @@
 		aria-label="Interaktywna scena z kataną – przesuń szybko kursorem lub palcem, by przeciąć"
 	>
 		<div class="weapon-slot">
+			<span class="weapon-label" aria-hidden="true">Thermal katana</span>
 			<img src="/katana_9218144.png" alt="Thermal katana icon" class="weapon-icon" />
 		</div>
 		<div class:active-cut={isCut} class="bamboo-wrapper" bind:this={bambooRef}>
@@ -426,7 +427,7 @@
 
 	.weapon-slot {
 		position: absolute;
-		top: 16px;
+		top: 32px;
 		left: 16px;
 		padding: 10px;
 		border: 1px solid rgba(0, 255, 159, 0.4);
@@ -439,6 +440,27 @@
 		box-shadow:
 			0 0 12px rgba(0, 255, 159, 0.25),
 			inset 0 0 10px rgba(0, 0, 0, 0.65);
+	}
+
+	.weapon-label {
+		position: absolute;
+		bottom: calc(100% + 8px);
+		left: 0;
+		transform: none;
+		white-space: nowrap;
+		font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+		font-size: 0.55rem;
+		letter-spacing: 0.28em;
+		text-transform: uppercase;
+		color: rgba(0, 255, 159, 0.9);
+		text-shadow: 0 0 8px rgba(0, 255, 159, 0.6);
+		opacity: 0;
+		transition: opacity 0.2s ease;
+		pointer-events: none;
+	}
+
+	.weapon-slot:hover .weapon-label {
+		opacity: 1;
 	}
 
 	.weapon-icon {
