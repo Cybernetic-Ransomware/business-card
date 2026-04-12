@@ -85,6 +85,8 @@
 						<a
 							class="inline-flex items-center gap-2 text-sm font-medium text-emerald transition hover:gap-3"
 							href={item.href}
+							target="_blank"
+							rel="noopener noreferrer"
 						>
 							{item.action}
 							<span aria-hidden="true">↗</span>

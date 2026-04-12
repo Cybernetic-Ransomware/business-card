@@ -767,6 +767,11 @@ const contact = {
 
 <svelte:head>
 	<title>Aleksander Marszałkiewicz · Python Developer</title>
+	<meta name="description" content="Python Developer specjalizujący się w backendzie i MLOps. Integruję platformy produkcyjne (JIRA, Ftrack) z pipeline'ami CGI, automatyzuję procesy i wdrażam modele VLM." />
+	<meta property="og:title" content="Aleksander Marszałkiewicz · Python Developer" />
+	<meta property="og:description" content="Python Developer specjalizujący się w backendzie i MLOps. Integruję platformy produkcyjne (JIRA, Ftrack) z pipeline'ami CGI, automatyzuję procesy i wdrażam modele VLM." />
+	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <div class="relative min-h-screen">

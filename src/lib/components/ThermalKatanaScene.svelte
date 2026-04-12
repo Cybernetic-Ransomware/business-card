@@ -61,45 +61,63 @@
 	}
 
 	onMount(() => {
-		const handleMove = (e: MouseEvent) => {
-			if (!bambooRef) return;
-
-			if (lastX === null || lastY === null) {
-				lastX = e.clientX;
-				lastY = e.clientY;
-				return;
-			}
-
-			if (isCut) return;
+		function checkAndCut(clientX: number, clientY: number) {
+			if (!bambooRef || isCut) return;
 
 			const now = Date.now();
 			const dt = now - lastTime;
 			if (dt < 10) return;
 
-			const prevX = lastX as number;
-			const prevY = lastY as number;
-			const dx = e.clientX - prevX;
-			const dy = e.clientY - prevY;
+			if (lastX === null || lastY === null) {
+				lastX = clientX;
+				lastY = clientY;
+				lastTime = now;
+				return;
+			}
+
+			const dx = clientX - lastX;
+			const dy = clientY - lastY;
 			const speed = Math.hypot(dx, dy);
 			const rect = bambooRef.getBoundingClientRect();
 
 			if (
-				e.clientX > rect.left &&
-				e.clientX < rect.right &&
-				e.clientY > rect.top &&
-				e.clientY < rect.bottom &&
+				clientX > rect.left &&
+				clientX < rect.right &&
+				clientY > rect.top &&
+				clientY < rect.bottom &&
 				speed > 25
 			) {
 				const angle = Math.atan2(dy, dx);
-				performCut(e.clientX, e.clientY, angle, speed);
+				performCut(clientX, clientY, angle, speed);
 			}
 
-			lastX = e.clientX;
-			lastY = e.clientY;
+			lastX = clientX;
+			lastY = clientY;
 			lastTime = now;
+		}
+
+		const handleMove = (e: MouseEvent) => {
+			if (lastX === null || lastY === null) {
+				lastX = e.clientX;
+				lastY = e.clientY;
+				return;
+			}
+			checkAndCut(e.clientX, e.clientY);
+		};
+
+		const handleTouch = (e: TouchEvent) => {
+			const touch = e.touches[0];
+			if (!touch) return;
+			if (lastX === null || lastY === null) {
+				lastX = touch.clientX;
+				lastY = touch.clientY;
+				return;
+			}
+			checkAndCut(touch.clientX, touch.clientY);
 		};
 
 		document.addEventListener('mousemove', handleMove);
+		document.addEventListener('touchmove', handleTouch, { passive: true });
 
 		const observer = new IntersectionObserver(
 			(entries) => {
@@ -118,13 +136,19 @@
 
 		return () => {
 			document.removeEventListener('mousemove', handleMove);
+			document.removeEventListener('touchmove', handleTouch);
 			observer.disconnect();
 		};
 	});
 </script>
 
 <div class="interactive-slot">
-		<div class="katana-scene" bind:this={sceneRef}>
+		<div
+			class="katana-scene"
+			bind:this={sceneRef}
+			role="img"
+			aria-label="Interaktywna scena z kataną – przesuń szybko kursorem lub palcem, by przeciąć"
+		>
 			<div class="weapon-slot">
 				<img src="/katana_9218144.png" alt="Thermal katana icon" class="weapon-icon" />
 			</div>

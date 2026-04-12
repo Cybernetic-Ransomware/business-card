@@ -65,6 +65,8 @@
 				{#each socials as social}
 					<a
 						href={social.href}
+						target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+						rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
 						class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-text-muted transition hover:-translate-y-0.5 hover:border-hyper/50 hover:text-white"
 					>
 						{social.label}

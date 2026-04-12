@@ -43,6 +43,8 @@
 		{#if href}
 			<a
 				href={href}
+				target="_blank"
+				rel="noopener noreferrer"
 				class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald transition hover:gap-3"
 			>
 				View project
