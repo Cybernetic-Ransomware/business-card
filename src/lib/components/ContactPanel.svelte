@@ -11,6 +11,31 @@
 		socials: { label: string; href: string }[];
 	} = $props();
 
+	const altEmail = $derived(
+		socials
+			.find((s) => s.href.startsWith('mailto:') && s.href !== `mailto:${email}`)
+			?.href.slice('mailto:'.length) ?? null
+	);
+
+	const discordId = $derived(
+		socials
+			.find((s) => s.href.includes('discord.com/users/'))
+			?.href.split('/')
+			.at(-1) ?? null
+	);
+
+	const terminalLines = $derived(
+		[
+			`> reach_me --email "${email}"`,
+			altEmail ? `> reach_me --alt "${altEmail}"` : null,
+			`> schedule --cal "${timezone}"`,
+			`> connect --channels ${JSON.stringify(socials.map((s) => s.label))}`,
+			discordId ? `> ping --discord "${discordId}"` : null
+		]
+			.filter(Boolean)
+			.join('\n')
+	);
+
 	function copyEmail() {
 		if (typeof navigator !== 'undefined' && navigator.clipboard) {
 			navigator.clipboard.writeText(email).catch(() => {
@@ -27,13 +52,7 @@
 		<p class="font-mono text-xs uppercase tracking-[0.35em] text-emerald/80">
 			terminal
 		</p>
-		<pre class="overflow-x-auto rounded-xl border border-white/5 bg-black/40 p-6 font-mono text-sm text-emerald/80 shadow-[0_15px_40px_rgba(4,10,18,0.55)]">
-<code>&gt; reach_me --email "{email}"
-&gt; reach_me --alt "aleksander.marszalkiewicz.pp@gmail.com"
-&gt; schedule --cal "{timezone}"
-&gt; connect --channels {JSON.stringify(socials.map((s) => s.label))}
-&gt; ping --discord "422570242275934219"</code>
-		</pre>
+		<pre class="overflow-x-auto rounded-xl border border-white/5 bg-black/40 p-6 font-mono text-sm text-emerald/80 shadow-[0_15px_40px_rgba(4,10,18,0.55)]"><code>{terminalLines}</code></pre>
 		<div class="flex flex-wrap items-center gap-4">
 			<button
 				onclick={copyEmail}
