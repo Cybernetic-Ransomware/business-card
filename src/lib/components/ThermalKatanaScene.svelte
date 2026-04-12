@@ -143,23 +143,23 @@
 </script>
 
 <div class="interactive-slot">
-		<div
-			class="katana-scene"
-			bind:this={sceneRef}
-			role="img"
-			aria-label="Interaktywna scena z kataną – przesuń szybko kursorem lub palcem, by przeciąć"
-		>
-			<div class="weapon-slot">
-				<img src="/katana_9218144.png" alt="Thermal katana icon" class="weapon-icon" />
+	<div
+		class="katana-scene"
+		bind:this={sceneRef}
+		role="img"
+		aria-label="Interaktywna scena z kataną – przesuń szybko kursorem lub palcem, by przeciąć"
+	>
+		<div class="weapon-slot">
+			<img src="/katana_9218144.png" alt="Thermal katana icon" class="weapon-icon" />
+		</div>
+		<div class:active-cut={isCut} class="bamboo-wrapper" bind:this={bambooRef}>
+			<div class="bamboo-segment top-part">
+				<div class="molten-core"></div>
 			</div>
-			<div class:active-cut={isCut} class="bamboo-wrapper" bind:this={bambooRef}>
-				<div class="bamboo-segment top-part">
-					<div class="molten-core"></div>
-				</div>
-				<div class="bamboo-segment bottom-part">
-					<div class="molten-core"></div>
-				</div>
+			<div class="bamboo-segment bottom-part">
+				<div class="molten-core"></div>
 			</div>
+		</div>
 
 		<div class="slash-trail" bind:this={slashRef}></div>
 		<div class:alert={hudAlert} class="hud">{hudMessage}</div>
@@ -224,7 +224,12 @@
 		right: 8%;
 		top: calc(50% - 12px);
 		height: 24px;
-		background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(34, 80, 42, 0.8), rgba(0, 0, 0, 0.6));
+		background: linear-gradient(
+			90deg,
+			rgba(0, 0, 0, 0.6),
+			rgba(34, 80, 42, 0.8),
+			rgba(0, 0, 0, 0.6)
+		);
 		border-radius: 10px;
 		box-shadow:
 			0 0 20px rgba(0, 0, 0, 0.6),
@@ -248,7 +253,8 @@
 			inset 7px 0 12px rgba(0, 0, 0, 0.55),
 			inset -6px 0 8px rgba(255, 255, 255, 0.08),
 			0 6px 12px rgba(0, 0, 0, 0.55);
-		background-image: repeating-linear-gradient(
+		background-image:
+			repeating-linear-gradient(
 				0deg,
 				transparent,
 				transparent 50px,
@@ -264,11 +270,7 @@
 		inset: 0;
 		background:
 			linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 40%, rgba(0, 0, 0, 0.35) 90%),
-			repeating-linear-gradient(
-				0deg,
-				transparent 0 45px,
-				rgba(0, 0, 0, 0.45) 45px 47px
-			);
+			repeating-linear-gradient(0deg, transparent 0 45px, rgba(0, 0, 0, 0.45) 45px 47px);
 		mix-blend-mode: screen;
 		opacity: 0.8;
 		pointer-events: none;
@@ -410,7 +412,6 @@
 			transform: translate(-50%, -50%) rotate(var(--slash-angle)) scaleX(1.1);
 		}
 	}
-
 
 	@media (max-width: 768px) {
 		.katana-scene {

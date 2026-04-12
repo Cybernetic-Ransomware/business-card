@@ -11,9 +11,7 @@ The purpose of this project is to demonstrate how to integrate and test the Segn
 - Integration of Segno library for QR code generation with Flask app.
 - Testing local deployment of the application using Minikube.
 
-
 ## Getting Started:
-
 
 ### Commands reminder:
 
@@ -38,7 +36,7 @@ minikube tunnel
 #### Checks:
 
 ```powershell
-kubectl get pods       
+kubectl get pods
 docker images
 ```
 

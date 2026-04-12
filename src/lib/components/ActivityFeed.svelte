@@ -73,11 +73,15 @@
 				class="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald/40 hover:bg-white/10"
 				transition:fade
 			>
-				<div class="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
-					<div class="absolute inset-0 bg-gradient-to-br from-hyper/10 via-transparent to-emerald/15"></div>
+				<div
+					class="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100"
+				>
+					<div
+						class="absolute inset-0 bg-gradient-to-br from-hyper/10 via-transparent to-emerald/15"
+					></div>
 				</div>
 				<div class="relative z-10 space-y-2">
-					<p class="text-xs uppercase tracking-[0.3em] text-text-muted">
+					<p class="text-xs tracking-[0.3em] text-text-muted uppercase">
 						{formatRelative(item.created_at, item.timeAgo)}
 					</p>
 					<h3 class="text-lg font-semibold text-white">{item.repo}</h3>
@@ -105,7 +109,7 @@
 	{#if limitedItems.length > Math.min(initialVisible, maxItems)}
 		<div class="mt-6 text-center">
 			<button
-				class="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2 text-xs uppercase tracking-[0.25em] text-text-muted transition hover:-translate-y-0.5 hover:border-emerald/40 hover:text-white"
+				class="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2 text-xs tracking-[0.25em] text-text-muted uppercase transition hover:-translate-y-0.5 hover:border-emerald/40 hover:text-white"
 				onclick={() => (expanded = !expanded)}
 			>
 				{expanded ? 'Pokaż mniej' : `Pokaż wszystkie (${limitedItems.length})`}

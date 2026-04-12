@@ -5,7 +5,7 @@
 ![TypeScript](https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/TAILWIND_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-> *"High-performance backend logic wrapped in a neon-noir digital experience."*
+> _"High-performance backend logic wrapped in a neon-noir digital experience."_
 
 ## 🌐 Transmission Incoming
 
@@ -35,17 +35,20 @@ Built on the **FARM** stack principles, adapted for the frontend:
 To jack into the system locally:
 
 1.  **Clone the repository:**
+
     ```bash
     git clone https://github.com/Cybernetic-Ransomware/business-card.git
     cd wz
     ```
 
 2.  **Install dependencies:**
+
     ```bash
     npm install
     ```
 
 3.  **Start the development server:**
+
     ```bash
     npm run dev
     ```
@@ -72,14 +75,18 @@ npm run preview
 This project is optimized for **statichost.eu**. You have two primary ways to deploy:
 
 ### Option A: Git Integration (Recommended)
+
 Connect your GitHub repository directly in the statichost.eu panel.
+
 1.  Push your code to the repository.
 2.  Statichost will detect the changes, run `npm install` and `npm run build` automatically.
 3.  **Build Command:** `npm run build`
 4.  **Output Directory:** `build`
 
 ### Option B: ZIP Upload (Manual)
+
 If you prefer to build locally and upload the artifact:
+
 1.  Run the build command locally:
     ```bash
     npm run build
@@ -90,6 +97,7 @@ If you prefer to build locally and upload the artifact:
 5.  Upload this `.zip` file directly to the statichost.eu dashboard. The validator may warn about a missing `index.html`; adding the duplicate silences it.
 
 Quick commands:
+
 ```bash
 npm run build
 cp build/200.html build/index.html
@@ -114,11 +122,11 @@ src/
 
 The visual identity follows the **"Neon Cyberpunk Brief"**:
 
-| Element | Color | Hex |
-| :--- | :--- | :--- |
-| **Highlight / Glow** | Neo Emerald | `#00FF9F` |
-| **Headers** | Hyper Blue | `#1A8CFF` |
-| **Accents** | Ember Orange | `#FF7B2A` |
-| **Background** | Void Black | `#05060A` |
+| Element              | Color        | Hex       |
+| :------------------- | :----------- | :-------- |
+| **Highlight / Glow** | Neo Emerald  | `#00FF9F` |
+| **Headers**          | Hyper Blue   | `#1A8CFF` |
+| **Accents**          | Ember Orange | `#FF7B2A` |
+| **Background**       | Void Black   | `#05060A` |
 
 ---

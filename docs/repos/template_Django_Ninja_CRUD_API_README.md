@@ -1,41 +1,41 @@
 # Template Project: Django + Django Ninja
 
-Quick implementation of two instances of Django Ninja with basic CRUD operations. 
+Quick implementation of two instances of Django Ninja with basic CRUD operations.
 
 ---
 
 ## Initialization
 
 1. Clone the repository:
-    ```bash
-    git clone https://github.com/Cybernetic-Ransomware/template_Django_Ninja_CRUD_API.git
-    ```
+   ```bash
+   git clone https://github.com/Cybernetic-Ransomware/template_Django_Ninja_CRUD_API.git
+   ```
 2. Install Python >= 3.12.
 3. Create a virtual environment:
-    ```bash
-    python -m venv .venv
-    ```
+   ```bash
+   python -m venv .venv
+   ```
 4. Activate the virtual environment:
-    - On Windows:
-      ```bash
-      .venv\Scripts\activate
-      ```
-    - On macOS and Linux:
-      ```bash
-      source .venv/bin/activate
-      ```
+   - On Windows:
+     ```bash
+     .venv\Scripts\activate
+     ```
+   - On macOS and Linux:
+     ```bash
+     source .venv/bin/activate
+     ```
 5. Install dependencies using Poetry:
-    ```bash
-    pip install poetry
-    poetry install
-    ```
+   ```bash
+   pip install poetry
+   poetry install
+   ```
 6. Apply migrations and run the server:
-    ```bash
-    cd .\iamaninja\
-    poetry run python manage.py makemigrations
-    poetry run python manage.py migrate
-    poetry run python manage.py runserver
-    ```
+   ```bash
+   cd .\iamaninja\
+   poetry run python manage.py makemigrations
+   poetry run python manage.py migrate
+   poetry run python manage.py runserver
+   ```
 
 ---
 

@@ -19,11 +19,13 @@
 	in:fly={{ y: 32, duration: 350 }}
 >
 	<div class="absolute -inset-px opacity-0 transition duration-300 group-hover:opacity-100">
-		<div class="absolute inset-0 bg-gradient-to-br from-emerald/20 via-hyper/10 to-pulse/20 blur-2xl"></div>
+		<div
+			class="absolute inset-0 bg-gradient-to-br from-emerald/20 via-hyper/10 to-pulse/20 blur-2xl"
+		></div>
 	</div>
 
 	<div class="relative space-y-3">
-		<p class="font-mono text-[0.7rem] uppercase tracking-[0.35em] text-text-muted">
+		<p class="font-mono text-[0.7rem] tracking-[0.35em] text-text-muted uppercase">
 			{category}
 		</p>
 		<h3 class="text-xl font-semibold text-white">{title}</h3>

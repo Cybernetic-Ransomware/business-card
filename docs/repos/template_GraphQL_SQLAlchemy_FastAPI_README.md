@@ -7,31 +7,31 @@ Quick implementation of a database connector with both REST endpoints and GraphQ
 ## Initialization
 
 1. Clone the repository:
-    ```bash
-    git clone https://github.com/Cybernetic-Ransomware/template_GraphQL_SQLAlchemy_FastAPI.git
-    ```
+   ```bash
+   git clone https://github.com/Cybernetic-Ransomware/template_GraphQL_SQLAlchemy_FastAPI.git
+   ```
 2. Install Python >= 3.12.
 3. Create a virtual environment:
-    ```bash
-    python -m venv .venv
-    ```
+   ```bash
+   python -m venv .venv
+   ```
 4. Activate the virtual environment:
-    - On Windows:
-      ```bash
-      .venv\Scripts\activate
-      ```
-    - On macOS and Linux:
-      ```bash
-      source .venv/bin/activate
-      ```
+   - On Windows:
+     ```bash
+     .venv\Scripts\activate
+     ```
+   - On macOS and Linux:
+     ```bash
+     source .venv/bin/activate
+     ```
 5. Install dependencies from `requirements.txt`:
-    ```bash
-    pip install -r requirements.txt
-    ```
+   ```bash
+   pip install -r requirements.txt
+   ```
 6. Run the application:
-    ```bash
-    uvicorn app.main:app --reload --port 8080
-    ```
+   ```bash
+   uvicorn app.main:app --reload --port 8080
+   ```
 
 ---
 

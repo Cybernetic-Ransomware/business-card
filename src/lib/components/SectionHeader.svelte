@@ -1,13 +1,10 @@
 <script lang="ts">
-	let {
-		eyebrow,
-		title,
-		description
-	}: { eyebrow: string; title: string; description?: string } = $props();
+	let { eyebrow, title, description }: { eyebrow: string; title: string; description?: string } =
+		$props();
 </script>
 
 <header class="mb-10 space-y-4">
-	<p class="font-mono text-xs uppercase tracking-[0.35em] text-emerald/80">
+	<p class="font-mono text-xs tracking-[0.35em] text-emerald/80 uppercase">
 		{eyebrow}
 	</p>
 	<h2 class="text-3xl font-semibold text-white md:text-4xl">

@@ -7,14 +7,14 @@ const config = {
 	// for more information about preprocessors
 	preprocess: vitePreprocess(),
 
-		kit: {
-			adapter: adapter({
-				fallback: '200.html'
-			}),
-			prerender: {
-				entries: ['*']
-			}
+	kit: {
+		adapter: adapter({
+			fallback: '200.html'
+		}),
+		prerender: {
+			entries: ['*']
 		}
-	};
+	}
+};
 
 export default config;
