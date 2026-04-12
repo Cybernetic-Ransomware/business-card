@@ -70,10 +70,10 @@
 	<div class="grid gap-4 md:grid-cols-2">
 		{#each visibleItems as item (item.id ?? item.repo + item.action + (item.created_at ?? ''))}
 			<article
-				class="relative overflow-hidden rounded-2xl border border-white/5 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald/40 hover:bg-white/10"
+				class="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald/40 hover:bg-white/10"
 				transition:fade
 			>
-				<div class="absolute inset-0 opacity-0 transition duration-300 hover:opacity-100">
+				<div class="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
 					<div class="absolute inset-0 bg-gradient-to-br from-hyper/10 via-transparent to-emerald/15"></div>
 				</div>
 				<div class="relative z-10 space-y-2">

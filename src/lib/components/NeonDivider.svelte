@@ -9,7 +9,5 @@
 			{label}
 		</span>
 		<div class="h-px flex-1 rounded-full neon-divider opacity-80"></div>
-	{:else}
-		<div class="h-px flex-1 rounded-full neon-divider opacity-80"></div>
 	{/if}
 </div>
