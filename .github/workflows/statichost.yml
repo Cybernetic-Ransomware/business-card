@@ -55,7 +55,9 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.STATICHOST_SITE != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
+    env:
+      STATICHOST_SITE: ${{ vars.STATICHOST_SITE }}
     environment:
       name: production
       url: https://${{ vars.STATICHOST_SITE }}.statichost.page/
@@ -77,9 +79,9 @@ jobs:
             exit 1
           fi
       - name: Upload the verified ZIP
+        id: upload
         shell: bash
         env:
-          STATICHOST_SITE: ${{ vars.STATICHOST_SITE }}
           STATICHOST_API_KEY: ${{ secrets.STATICHOST_API_KEY }}
         run: |
           set -euo pipefail
@@ -93,7 +95,39 @@ jobs:
             --header "Authorization: Bearer $STATICHOST_API_KEY" \
             --header 'Accept: application/json' --header 'Content-Type: application/zip' \
             --data-binary @site.zip "https://builder.statichost.eu/$STATICHOST_SITE/drop")
-          if [[ "$status" != 201 ]]; then
+          if [[ "$status" == 504 ]]; then
+            echo "::warning::Upload returned HTTP 504. Checking the live site without resending the ZIP."
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$status" != 201 ]]; then
             echo "::error::statichost.eu returned HTTP $status. Check the dashboard before retrying."
             exit 1
           fi
+      - name: Verify the live build after HTTP 504
+        if: steps.upload.outputs.verify == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -q site.zip _app/version.json index.html -d expected
+          test -s expected/_app/version.json
+          test -s expected/index.html
+
+          matches() {
+            local path=$1 code
+            code=$(curl --silent --show-error --compressed --max-time 7 \
+              --header 'Cache-Control: no-cache' --output live --write-out '%{http_code}' \
+              "https://$STATICHOST_SITE.statichost.page/$path?check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt") || return 1
+            [[ "$code" == 200 ]] && cmp -s "expected/${path:-index.html}" live
+          }
+
+          # Space checks 15 seconds apart, including the time spent on both GETs.
+          for ((attempt = 0; attempt < 20; attempt++)); do
+            delay=$((attempt * 15 - SECONDS))
+            if ((delay > 0)); then sleep "$delay"; fi
+            echo "Checking the live build (attempt $((attempt + 1))/20)."
+            if matches _app/version.json && matches ''; then
+              echo "Live version and homepage match site.zip for $GITHUB_SHA."
+              exit 0
+            fi
+          done
+          echo "::error::Could not confirm $GITHUB_SHA after HTTP 504. Check statichost.eu before retrying."
+          exit 1

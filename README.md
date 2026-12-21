@@ -95,8 +95,12 @@ Pull requests never publish.
 4. From **Actions → Build and deploy to statichost.eu → Run workflow**, select `main`.
    Verify the [live site](https://cr-business-card-single.statichost.page/) and the CV link.
 
-A successful upload returns HTTP 201 and replaces the full site. If the upload times out,
-check the dashboard before retrying. Publication can finish after the client disconnects.
+A successful upload returns HTTP 201 and replaces the full site. After HTTP 504 the host
+may still be publishing. The workflow checks the live site every 15 seconds for up to
+five minutes without repeating the upload. It reports success only when both
+`/_app/version.json` and `/` return HTTP 200 and match the version file and `index.html`
+in that run's ZIP byte for byte. If verification fails, check the dashboard before retrying.
+
 To roll back through Git, revert the change on `main`. For a manual recovery, pause automatic
 deployment by removing `STATICHOST_SITE` and [upload a known-good ZIP](https://www.statichost.eu/docs/direct-upload/)
 from an earlier successful `main` run.
