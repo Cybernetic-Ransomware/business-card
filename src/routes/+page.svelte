@@ -760,7 +760,7 @@
 			.slice(0, limit);
 	}
 
-	let activityItems = $state(fallbackActivityFeed);
+	let activityItems = $state<ActivityItem[]>(fallbackActivityFeed);
 	let activityFetchError = $state(false);
 
 	onMount(async () => {
