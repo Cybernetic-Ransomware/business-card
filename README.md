@@ -38,13 +38,13 @@ To jack into the system locally:
 
     ```bash
     git clone https://github.com/Cybernetic-Ransomware/business-card.git
-    cd wz
+    cd business-card
     ```
 
 2.  **Install dependencies:**
 
     ```bash
-    npm install
+    npm ci
     ```
 
 3.  **Start the development server:**
@@ -72,37 +72,34 @@ npm run preview
 
 ## ☁️ Deployment (statichost.eu)
 
-This project is optimized for **statichost.eu**. You have two primary ways to deploy:
+[GitHub Actions](.github/workflows/statichost.yml) builds the site on Node.js 24.
+Pull requests targeting `main` run `npm ci`, `npm run check` and `npm run build`.
+The workflow copies the SvelteKit fallback `200.html` to `index.html` if needed and
+archives the **contents** of `build/`. Download `site.zip` from the run for up to seven days.
 
-### Option A: Git Integration (Recommended)
+Pushes to `main` and manual runs on `main` repeat these checks. When deployment is enabled,
+a separate job publishes that same ZIP only if the commit is still at the tip of `main`.
+Pull requests never publish.
 
-Connect your GitHub repository directly in the statichost.eu panel.
+### Enable automatic deployment
 
-1.  Push your code to the repository.
-2.  Statichost will detect the changes, run `npm install` and `npm run build` automatically.
-3.  **Build Command:** `npm run build`
-4.  **Output Directory:** `build`
+1. Confirm the target site in the [statichost.eu dashboard](https://builder.statichost.eu).
+   Disable any existing auto-build webhook for this site to avoid duplicate deployments.
+2. In GitHub **Settings → Environments**, create `production` and limit deployments to the
+   `main` branch. Add `STATICHOST_API_KEY` as an **environment secret**. Generate it under
+   **Account → API keys** on statichost.eu. The key can access every site on that account.
+   Check the [beta API instructions](https://www.statichost.eu/docs/api/) before enabling it.
+3. In **Settings → Secrets and variables → Actions → Variables**, add the **repository variable**
+   `STATICHOST_SITE` with the value `cr-business-card-single`. Use the site name alone.
+   Leave it unset to build ZIPs without publishing.
+4. From **Actions → Build and deploy to statichost.eu → Run workflow**, select `main`.
+   Verify the [live site](https://cr-business-card-single.statichost.page/) and the CV link.
 
-### Option B: ZIP Upload (Manual)
-
-If you prefer to build locally and upload the artifact:
-
-1.  Run the build command locally:
-    ```bash
-    npm run build
-    ```
-2.  Go to the `build/` directory created in your project root.
-3.  This project uses an SPA fallback, so the main entry is `200.html` (not `index.html`). **Zip the entire `build/` directory** (`200.html`, `_app`, assets) into a single archive.
-4.  Statichost.eu expects `index.html`, so before zipping copy the fallback: `cp build/200.html build/index.html`.
-5.  Upload this `.zip` file directly to the statichost.eu dashboard. The validator may warn about a missing `index.html`; adding the duplicate silences it.
-
-Quick commands:
-
-```bash
-npm run build
-cp build/200.html build/index.html
-(cd build && zip -r ../site.zip .)
-```
+A successful upload returns HTTP 201 and replaces the full site. If the upload times out,
+check the dashboard before retrying. Publication can finish after the client disconnects.
+To roll back through Git, revert the change on `main`. For a manual recovery, pause automatic
+deployment by removing `STATICHOST_SITE` and [upload a known-good ZIP](https://www.statichost.eu/docs/direct-upload/)
+from an earlier successful `main` run.
 
 ## 📂 Project Structure
 
