@@ -51,11 +51,12 @@
 		{#if href}
 			<a
 				{href}
+				aria-label={`Kod na GitHubie – ${title}`}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald transition hover:gap-3"
 			>
-				View project
+				Kod na GitHubie
 				<span aria-hidden="true">↗</span>
 			</a>
 		{/if}
