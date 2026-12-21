@@ -28,37 +28,31 @@
 	></div>
 
 	<div class="relative z-10 flex grow flex-col gap-4 p-6">
-		<div class="flex flex-wrap items-center gap-2">
-			{#if status}
-				<span
-					class="rounded-full border border-emerald/40 bg-emerald/10 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.22em] text-emerald/90 uppercase"
-				>
-					{status}
-				</span>
-			{/if}
-			<ul class="flex flex-wrap gap-2">
-				{#each stack as item}
-					<li
-						class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.6rem] tracking-[0.18em] text-text-muted/80 uppercase"
-					>
-						{item}
-					</li>
-				{/each}
-			</ul>
-		</div>
-		<h3 class="text-2xl font-semibold text-white">{title}</h3>
-		<p class="grow text-sm text-text-muted/90">{description}</p>
+		{#if status}
+			<p class="font-mono text-xs tracking-[0.16em] text-emerald uppercase">{status}</p>
+		{/if}
+		<h3 class="text-2xl leading-tight font-semibold text-white">{title}</h3>
+		<p class="grow text-[0.95rem] leading-relaxed text-text-primary/90">{description}</p>
+		<ul class="flex flex-wrap gap-2">
+			{#each stack as item}
+				<li class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-text-primary">
+					{item}
+				</li>
+			{/each}
+		</ul>
 		{#if href}
 			<a
 				{href}
 				aria-label={`Kod na GitHubie – ${title}`}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald transition hover:gap-3"
+				class="inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald transition hover:gap-3"
 			>
 				Kod na GitHubie
 				<span aria-hidden="true">↗</span>
 			</a>
+		{:else}
+			<span class="text-sm text-text-muted">Kod prywatny</span>
 		{/if}
 	</div>
 </article>

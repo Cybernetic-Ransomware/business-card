@@ -11,6 +11,7 @@
 		TimelineItem
 	} from '$lib';
 	import type { Cta } from '$lib/components/HeroPanel.svelte';
+	import { projects, techStack } from '$lib/portfolio';
 
 	const navItems = [
 		{ label: 'Projekty', href: '#projects' },
@@ -30,7 +31,7 @@
 		name: 'Aleksander Marszałkiewicz',
 		role: 'Python Backend Developer',
 		tagline:
-			'Tworzę API w FastAPI i Django. W Labo Print łączę Odoo z systemami produkcyjnymi, od obsługi zamówień po przygotowanie plików do druku.',
+			'W Labo Print rozwijam moduły Odoo i mikroserwisy w FastAPI. Automatyzuję przygotowanie plików do druku i tworzę raporty, które pokazują, ile kosztuje realizacja zamówienia.',
 		ctas: [
 			{ label: 'Zobacz projekty', href: '#projects' },
 			{
@@ -58,19 +59,19 @@
 			title: 'Software Developer',
 			period: '2026 — obecnie',
 			organization: 'Labo Print S.A.',
-			description: 'Rozwijam moduły Odoo dla sprzedaży, produkcji i logistyki oraz mikroserwisy FastAPI. Integruję ERP z Esko Automation Engine, przygotowuję raporty kosztów produkcji i automatyzuję walidację danych. Utrzymuję testy i procesy CI/CD.'
+			description: 'Rozwijam moduły sprzedaży, produkcji i logistyki w Odoo. Pracuję nad planowaniem produkcji, obsługą wysyłek i kalkulacją kosztów. Utrzymuję mikroserwisy w FastAPI i uczestniczę w przygotowaniach do migracji z Odoo 16 do 19.'
 		},
 		{
 			title: 'Junior Software Developer',
 			period: '2024 — 2025',
 			organization: 'GPD Agency & Film Studio',
-			description: 'Łączyłem Jira, ftrack i Brandfolder z narzędziami zespołów CGI. Wdrożyłem Helix Core dla zespołu Unreal Engine. Trenowałem i udostępniałem przez API modele wizyjno-językowe do pracy z tekstem i obrazem.'
+			description: 'Pisałem w Pythonie narzędzia dla zespołów zajmujących się animacją i postprodukcją. Automatyzowałem przepływ danych między aplikacjami, monitorowałem usługi i wdrażałem modele do analizy obrazów.'
 		},
 		{
 			title: 'Backend Development Mentee',
 			period: '2023 — obecnie',
 			organization: 'Devs-Mentoring',
-			description: 'Pod opieką starszego programisty rozwijam umiejętności projektowania API, testowania i wdrażania aplikacji. Decyzje architektoniczne dokumentuję w ADR.'
+			description: 'Pod okiem mentora rozwijam aplikacje w Pythonie. W projektach Animals Healthcare Application, Travel Planner i Be Part of the Event porównuję różne podejścia do projektowania API. Zapisuję decyzje i ich uzasadnienie w dokumentach ADR.'
 		},
 		{
 			title: 'ERP Administrator',
@@ -89,75 +90,6 @@
 			period: '2017 — 2022',
 			organization: 'PROMAG S.A.',
 			description: 'Prowadziłem projekty budowy maszyn i automatyzacji transportu wewnętrznego, w tym systemu przewozu palet między halami produkcyjnymi.'
-		}
-	];
-
-	const projects = [
-		{
-			title: 'Travel Planner',
-			description: 'Planer układa trasę z miejsc zapisanych w Mapach Google. Uwzględnia czas przejazdu, długość wizyt i preferowane godziny. Kolejność przystanków poprawia algorytm 2-opt.',
-			stack: ['FastAPI', 'MongoDB', 'Google Routes'],
-			status: 'Devs-Mentoring',
-			href: 'https://github.com/Cybernetic-Ransomware/travel_LLM_planner'
-		},
-		{
-			title: 'WFRP Combat Loop',
-			description: 'Silnik walki odtwarza stan rozgrywki z dziennika zdarzeń w PostgreSQL. Gracze widzą zmiany przez WebSocket, a prowadzący może cofnąć ostatnią akcję.',
-			stack: ['FastAPI', 'Event Sourcing', 'WebSocket'],
-			status: 'Projekt własny · kod prywatny'
-		},
-		{
-			title: 'bootlegBase',
-			description: 'Katalog rozróżnia koncert, nagranie i źródło nagrania. Udostępnia wyszukiwanie pełnotekstowe, moderację zgłoszeń i historię zmian przez API Django Ninja.',
-			stack: ['Django Ninja', 'PostgreSQL', 'SvelteKit'],
-			status: 'Projekt własny · kod prywatny'
-		},
-		{
-			title: 'Animals Healthcare Application',
-			description: 'Opiekunowie śledzą historię leczenia wielu zwierząt i wybierają, które dane udostępnić innym. Celery obsługuje przypomnienia, a CouchDB przechowuje dokumentację medyczną.',
-			stack: ['Django', 'Celery', 'CouchDB'],
-			status: 'Devs-Mentoring',
-			href: 'https://github.com/Cybernetic-Ransomware/Animals_Healthcare_Application'
-		},
-		{
-			title: 'Layered Paper Orchestrator',
-			description: 'Aplikacja dzieli obraz na warstwy papierowej dioramy i generuje podgląd paralaksy. Kolejka w SQLite pozwala porównać warianty i ponawiać zadania ComfyUI.',
-			stack: ['FastAPI', 'SQLite', 'ComfyUI'],
-			status: 'Projekt własny · kod prywatny'
-		},
-		{
-			title: 'Be Part of the Event',
-			description: 'Backend do rozliczania wspólnych wydatków. Brama API łączy usługi odczytu paragonów, zapisu transakcji i raportowania. Auth0 odpowiada za uwierzytelnianie.',
-			stack: ['FastAPI', 'TimescaleDB', 'OCR'],
-			status: 'Devs-Mentoring',
-			href: 'https://github.com/Cybernetic-Ransomware/bpoe-api-gateway'
-		}
-	];
-
-	const techStack = [
-		{
-			title: 'Python, FastAPI i Django',
-			category: 'Backend',
-			description: 'Projektuję API, rozszerzam Odoo i integruję usługi przez HTTP.',
-			highlight: 'W Labo Print łączę procesy sprzedaży, produkcji i logistyki.'
-		},
-		{
-			title: 'PostgreSQL i SQL',
-			category: 'Dane',
-			description: 'Tworzę raporty kosztów produkcji i analizuję wydajność zapytań.',
-			highlight: 'W projektach korzystam też z MongoDB, CouchDB i Redis.'
-		},
-		{
-			title: 'pytest i Playwright',
-			category: 'Testy',
-			description: 'Testuję reguły biznesowe, integracje i ścieżki użytkowników.',
-			highlight: 'Automatyzuję kontrole w GitHub Actions i Bitbucket Pipelines.'
-		},
-		{
-			title: 'Docker, Linux i AWS',
-			category: 'Wdrożenia',
-			description: 'Przygotowuję środowiska aplikacji i usług w Docker Compose.',
-			highlight: 'W ramach AHC testuję wdrożenia GitOps z Kubernetes, Argo CD i Terraform.'
 		}
 	];
 
@@ -384,12 +316,12 @@
 	<title>Aleksander Marszałkiewicz · Python Backend Developer</title>
 	<meta
 		name="description"
-		content="Python Backend Developer z Poznania. Tworzę API w FastAPI i Django, rozwijam Odoo i integruję systemy produkcyjne. Projekty, doświadczenie i kontakt."
+		content="Python Backend Developer z Poznania. W Labo Print rozwijam Odoo i mikroserwisy w FastAPI. Zobacz moje projekty, doświadczenie i CV."
 	/>
 	<meta property="og:title" content="Aleksander Marszałkiewicz · Python Backend Developer" />
 	<meta
 		property="og:description"
-		content="Python Backend Developer z Poznania. Tworzę API w FastAPI i Django, rozwijam Odoo i integruję systemy produkcyjne. Projekty, doświadczenie i kontakt."
+		content="Python Backend Developer z Poznania. W Labo Print rozwijam Odoo i mikroserwisy w FastAPI. Zobacz moje projekty, doświadczenie i CV."
 	/>
 	<meta property="og:type" content="website" />
 	<meta name="twitter:card" content="summary" />
@@ -437,14 +369,12 @@
 		<NeonDivider label="neon signal" />
 
 		<section id="projects" class="scroll-mt-24">
-			<SectionHeader
-				eyebrow="portfolio"
-				title="Wybrane projekty"
-				description="Trzy projekty własne i trzy rozwijane w ramach Devs-Mentoring. Przy projektach publicznych znajdziesz link do kodu."
-			/>
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-				{#each projects as project}
-					<ProjectCard {...project} />
+			<SectionHeader eyebrow="portfolio" title="Projekty" />
+			<div class="flex flex-wrap gap-6">
+				{#each projects as project (project.title)}
+					<div class="w-full min-w-0 md:flex-[1_1_45%] lg:flex-[1_1_30%]">
+						<ProjectCard {...project} />
+					</div>
 				{/each}
 			</div>
 		</section>
@@ -467,11 +397,7 @@
 		<NeonDivider />
 
 		<section id="tech" class="scroll-mt-24">
-			<SectionHeader
-				eyebrow="technologie"
-				title="Jak pracuję"
-				description="Od modelu danych i interfejsu API po testy i wdrożenie."
-			/>
+			<SectionHeader eyebrow="warsztat" title="Technologie w praktyce" />
 			<div class="grid gap-6 md:grid-cols-2">
 				{#each techStack as tech}
 					<TechCard {...tech} />
@@ -503,7 +429,7 @@
 			<SectionHeader
 				eyebrow="Poznań · Polska"
 				title="Kontakt"
-				description="Chcesz porozmawiać o pracy w zespole backendowym lub integracji systemów? Napisz do mnie."
+				description="Masz pytanie o projekt lub ofertę pracy? Napisz do mnie."
 			/>
 			<ContactPanel {...contact} />
 		</section>

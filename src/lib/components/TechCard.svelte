@@ -25,13 +25,13 @@
 	</div>
 
 	<div class="relative space-y-3">
-		<p class="font-mono text-[0.7rem] tracking-[0.35em] text-text-muted uppercase">
+		<p class="font-mono text-xs tracking-[0.16em] text-emerald uppercase">
 			{category}
 		</p>
 		<h3 class="text-xl font-semibold text-white">{title}</h3>
-		<p class="text-sm text-text-muted/90">{description}</p>
+		<p class="text-[0.95rem] leading-relaxed text-text-primary/90">{description}</p>
 		{#if highlight}
-			<p class="text-xs text-emerald/80">{highlight}</p>
+			<p class="text-sm text-text-muted">{highlight}</p>
 		{/if}
 	</div>
 </article>
